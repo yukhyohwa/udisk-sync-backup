@@ -50,10 +50,9 @@ def sync_pair(config, auto_confirm=False):
     src = config['source']
     dst = config['destination']
     exclude = config.get('exclude', [])
-    # Default log directory is a 'logs' folder in the script's directory
-    # Note: script_dir here refers to where the package is, but we want logs relative to execution root or as configured
-    script_dir = os.getcwd() 
-    log_dir = config.get('log_dir', os.path.join(script_dir, 'logs'))
+    # Default log directory is 'logs' in the project root regardless of cwd
+    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    log_dir = config.get('log_dir', os.path.join(project_root, 'logs'))
 
     log_messages = []
     header = f"Sync Task: {name}\nTime: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\nSource: {src}\nDestination: {dst}\n{'='*50}"
